@@ -364,7 +364,8 @@ BUILD_ASSERT(offsetof(struct pm_device_isr, base) == 0);
  * @param dev_id Device id.
  */
 #define Z_PM_DEVICE_DEFINE_SLOT(dev_id)					\
-	static STRUCT_SECTION_ITERABLE_ALTERNATE(pm_device_slots, device, \
+	static TYPE_SECTION_ITERABLE(const struct device *,		\
+			_CONCAT(__pm_slot_, dev_id), pm_device_slots,	\
 			_CONCAT(__pm_slot_, dev_id))
 #else
 #define Z_PM_DEVICE_DEFINE_SLOT(dev_id)
