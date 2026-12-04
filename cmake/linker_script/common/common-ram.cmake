@@ -25,7 +25,7 @@ zephyr_linker_section_configure(SECTION device_states
   KEEP INPUT ".z_devstate" ".z_devstate.*"
 )
 
-if(CONFIG_PM_DEVICE)
+if(CONFIG_PM_DEVICE_SYSTEM_MANAGED)
   zephyr_iterable_section(NAME pm_device_slots GROUP DATA_REGION ${XIP_ALIGN_WITH_INPUT})
 endif()
 
